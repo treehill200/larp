@@ -1,0 +1,1149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>LARP Academy</title>
+<style>
+/* ============================================================
+   LARP Academy — certification-mill aesthetic
+   Tokens: light on bare :root, dark via media + [data-theme]
+   ============================================================ */
+:root{
+  --paper:#F1F0F4;
+  --card:#FBFAFC;
+  --ink:#17151F;
+  --ink-soft:#4A4756;
+  --ink-faint:#8B8898;
+  --line:#DEDCE4;
+  --line-strong:#C9C6D2;
+  --accent:#4B3BFF;
+  --accent-ink:#3627D6;
+  --accent-wash:#ECEAFF;
+  --brass:#B07D1E;
+  --brass-wash:#F6ECD4;
+  --good:#1F8A5B;
+  --good-wash:#E1F3EA;
+  --bad:#D0392E;
+  --bad-wash:#FBE6E4;
+  --stamp:#D0392E;
+  --shadow:0 1px 2px rgba(23,21,31,.06),0 8px 24px rgba(23,21,31,.08);
+  --shadow-lg:0 2px 6px rgba(23,21,31,.08),0 24px 60px rgba(23,21,31,.16);
+  --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#0E0D14;
+    --card:#181722;
+    --ink:#F3F1F8;
+    --ink-soft:#B4B0C2;
+    --ink-faint:#807C90;
+    --line:#2A2836;
+    --line-strong:#3A3750;
+    --accent:#8C7BFF;
+    --accent-ink:#A99BFF;
+    --accent-wash:#221E3D;
+    --brass:#D9AC53;
+    --brass-wash:#2C2413;
+    --good:#4FC48A;
+    --good-wash:#12261C;
+    --bad:#F0655A;
+    --bad-wash:#2A1512;
+    --stamp:#F0655A;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.5);
+    --shadow-lg:0 2px 6px rgba(0,0,0,.5),0 24px 60px rgba(0,0,0,.6);
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0E0D14;
+  --card:#181722;
+  --ink:#F3F1F8;
+  --ink-soft:#B4B0C2;
+  --ink-faint:#807C90;
+  --line:#2A2836;
+  --line-strong:#3A3750;
+  --accent:#8C7BFF;
+  --accent-ink:#A99BFF;
+  --accent-wash:#221E3D;
+  --brass:#D9AC53;
+  --brass-wash:#2C2413;
+  --good:#4FC48A;
+  --good-wash:#12261C;
+  --bad:#F0655A;
+  --bad-wash:#2A1512;
+  --stamp:#F0655A;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.5);
+  --shadow-lg:0 2px 6px rgba(0,0,0,.5),0 24px 60px rgba(0,0,0,.6);
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.001ms!important;transition-duration:.001ms!important}
+}
+button{font-family:inherit;cursor:pointer}
+:focus-visible{outline:2.5px solid var(--accent);outline-offset:2px;border-radius:4px}
+
+.mono{font-family:var(--mono)}
+.eyebrow{
+  font-family:var(--mono);
+  font-size:11px;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--ink-faint);
+  font-weight:600;
+}
+
+/* ---------- top bar ---------- */
+.topbar{
+  position:sticky;top:0;z-index:40;
+  display:flex;align-items:center;gap:16px;
+  padding:14px clamp(16px,4vw,40px);
+  background:color-mix(in srgb,var(--paper) 82%,transparent);
+  backdrop-filter:saturate(1.4) blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.brand{display:flex;align-items:center;gap:11px;cursor:pointer;border:0;background:none;padding:0;color:inherit}
+.brand-mark{
+  width:34px;height:34px;border-radius:8px;flex:none;
+  background:var(--ink);color:var(--paper);
+  display:grid;place-items:center;
+  font-family:var(--mono);font-weight:700;font-size:15px;
+  transform:rotate(-4deg);
+  border:2px solid var(--ink);
+}
+.brand-name{font-weight:800;letter-spacing:-.02em;font-size:18px}
+.brand-name b{color:var(--accent)}
+.brand-sub{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--ink-faint);text-transform:uppercase;margin-top:-2px}
+.spacer{flex:1}
+.xp-chip{
+  display:flex;align-items:center;gap:8px;
+  padding:7px 13px;border-radius:999px;
+  background:var(--card);border:1px solid var(--line);
+  font-family:var(--mono);font-size:13px;font-weight:600;
+  box-shadow:var(--shadow);
+}
+.xp-chip .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px var(--accent-wash)}
+.iconbtn{
+  width:40px;height:40px;border-radius:10px;border:1px solid var(--line);
+  background:var(--card);color:var(--ink);font-size:17px;
+  display:grid;place-items:center;box-shadow:var(--shadow);position:relative;
+}
+.iconbtn .count{
+  position:absolute;top:-6px;right:-6px;min-width:18px;height:18px;padding:0 4px;
+  background:var(--accent);color:#fff;border-radius:9px;
+  font-family:var(--mono);font-size:10px;font-weight:700;
+  display:grid;place-items:center;border:2px solid var(--paper);
+}
+
+/* ---------- shell ---------- */
+main{max-width:1080px;margin:0 auto;padding:0 clamp(16px,4vw,40px) 96px}
+.view{animation:rise .4s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* ---------- hero ---------- */
+.hero{padding:56px 0 30px;position:relative}
+.hero h1{
+  font-size:clamp(38px,7vw,68px);line-height:.98;letter-spacing:-.035em;
+  font-weight:850;margin:14px 0 0;text-wrap:balance;max-width:16ch;
+}
+.hero h1 .hl{color:var(--accent);position:relative;white-space:nowrap}
+.hero p{font-size:clamp(16px,2.2vw,20px);color:var(--ink-soft);max-width:52ch;margin:20px 0 0;line-height:1.5}
+.hero .disclaimer{
+  margin-top:26px;display:inline-flex;gap:9px;align-items:flex-start;
+  font-family:var(--mono);font-size:11.5px;line-height:1.5;color:var(--ink-faint);
+  border:1px dashed var(--line-strong);border-radius:10px;padding:10px 14px;max-width:56ch;
+}
+
+/* ---------- filter row ---------- */
+.catbar{display:flex;gap:8px;flex-wrap:wrap;margin:34px 0 22px;align-items:center}
+.chip{
+  border:1px solid var(--line);background:var(--card);color:var(--ink-soft);
+  padding:7px 14px;border-radius:999px;font-size:13px;font-weight:600;
+  transition:.15s;font-family:var(--sans);
+}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chip:hover{border-color:var(--line-strong)}
+
+/* ---------- catalog grid ---------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(272px,1fr));gap:18px}
+.skill{
+  position:relative;text-align:left;
+  background:var(--card);border:1px solid var(--line);border-radius:16px;
+  padding:22px;box-shadow:var(--shadow);overflow:hidden;
+  transition:transform .18s cubic-bezier(.2,.7,.2,1),box-shadow .18s,border-color .18s;
+  display:flex;flex-direction:column;gap:14px;
+}
+.skill:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:var(--line-strong)}
+.skill.done{border-color:var(--brass)}
+.skill-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.skill-emoji{
+  width:50px;height:50px;border-radius:12px;flex:none;font-size:26px;
+  display:grid;place-items:center;background:var(--paper);border:1px solid var(--line);
+}
+.skill.done .skill-emoji{background:var(--brass-wash);border-color:var(--brass)}
+.skill-code{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--ink-faint);font-weight:600}
+.skill h3{margin:2px 0 0;font-size:20px;letter-spacing:-.02em;font-weight:800;line-height:1.1}
+.skill p{margin:0;color:var(--ink-soft);font-size:14px;line-height:1.45}
+.skill-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:4px}
+.tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;
+  padding:4px 8px;border-radius:6px;background:var(--paper);border:1px solid var(--line);color:var(--ink-soft);font-weight:600}
+.tag.diff-1{color:var(--good)} .tag.diff-2{color:var(--accent)} .tag.diff-3{color:var(--stamp)}
+.skill-cta{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  margin-top:6px;padding-top:14px;border-top:1px solid var(--line);
+  font-weight:700;font-size:14px;color:var(--accent);
+}
+.skill.done .skill-cta{color:var(--brass)}
+.skill-cta .arrow{transition:transform .18s}
+.skill:hover .skill-cta .arrow{transform:translateX(4px)}
+.stamp-badge{
+  position:absolute;top:14px;right:-30px;transform:rotate(12deg);
+  background:var(--brass);color:#fff;font-family:var(--mono);font-weight:700;
+  font-size:10px;letter-spacing:.12em;padding:4px 34px;text-transform:uppercase;
+  box-shadow:0 4px 10px rgba(0,0,0,.15);
+}
+
+/* ---------- generic buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;gap:9px;justify-content:center;
+  padding:13px 22px;border-radius:12px;font-weight:700;font-size:15px;
+  border:1px solid transparent;transition:.15s;
+}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 6px 18px color-mix(in srgb,var(--accent) 40%,transparent)}
+.btn-primary:hover{background:var(--accent-ink)}
+.btn-ghost{background:var(--card);color:var(--ink);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--line-strong)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn-block{width:100%}
+
+/* ---------- course / lessons ---------- */
+.crumb{
+  display:inline-flex;align-items:center;gap:7px;margin:26px 0 0;
+  background:none;border:0;color:var(--ink-faint);font-family:var(--mono);
+  font-size:12px;letter-spacing:.06em;font-weight:600;padding:6px 0;
+}
+.crumb:hover{color:var(--ink)}
+.course-head{display:flex;gap:20px;align-items:flex-start;margin:20px 0 8px}
+.course-head .skill-emoji{width:64px;height:64px;font-size:34px;border-radius:16px}
+.course-head h2{font-size:clamp(28px,5vw,40px);letter-spacing:-.03em;font-weight:850;margin:0;line-height:1.02}
+.course-head .lede{color:var(--ink-soft);margin:8px 0 0;max-width:60ch}
+
+.progress-rail{display:flex;gap:6px;margin:26px 0 22px}
+.progress-rail .seg{flex:1;height:6px;border-radius:3px;background:var(--line);overflow:hidden;position:relative}
+.progress-rail .seg.filled{background:var(--accent)}
+.progress-rail .seg.current{background:var(--accent-wash)}
+.progress-rail .seg.current::after{content:"";position:absolute;inset:0;background:var(--accent);
+  animation:pulse 1.6s ease-in-out infinite;transform-origin:left}
+@keyframes pulse{0%,100%{transform:scaleX(.15);opacity:.5}50%{transform:scaleX(.7);opacity:1}}
+
+.lesson{
+  background:var(--card);border:1px solid var(--line);border-radius:20px;
+  padding:clamp(22px,4vw,40px);box-shadow:var(--shadow);
+}
+.lesson .kicker{color:var(--accent);font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700}
+.lesson h3{font-size:clamp(22px,3.5vw,30px);letter-spacing:-.02em;margin:10px 0 0;line-height:1.12;text-wrap:balance}
+.lesson .body{font-size:17px;line-height:1.65;color:var(--ink);margin:18px 0 0}
+.lesson .body strong{color:var(--accent-ink)}
+.termbox{margin:22px 0 0;display:grid;gap:12px}
+.term{
+  display:grid;grid-template-columns:auto 1fr;gap:4px 16px;align-items:baseline;
+  padding:14px 16px;border-radius:12px;background:var(--paper);border:1px solid var(--line);
+}
+.term dt{font-weight:800;font-size:15px;grid-column:1}
+.term .pron{font-family:var(--mono);font-size:12px;color:var(--ink-faint);grid-column:2}
+.term dd{grid-column:1/-1;margin:0;color:var(--ink-soft);font-size:14.5px;line-height:1.5}
+.dropbox{
+  margin:22px 0 0;padding:16px 18px;border-radius:12px;
+  background:var(--accent-wash);border:1px solid color-mix(in srgb,var(--accent) 35%,var(--line));
+}
+.dropbox .lab{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-ink);font-weight:700}
+.dropbox .quote{font-family:var(--serif);font-size:18px;font-style:italic;line-height:1.4;margin:8px 0 0;color:var(--ink)}
+.pitfall{
+  margin:14px 0 0;padding:14px 16px;border-radius:12px;
+  background:var(--bad-wash);border:1px solid color-mix(in srgb,var(--bad) 30%,var(--line));
+  font-size:14px;color:var(--ink);display:flex;gap:10px;
+}
+.pitfall .lab{font-weight:800;color:var(--bad);flex:none}
+
+.lesson-nav{display:flex;gap:12px;margin:26px 0 0}
+.lesson-nav .btn{flex:1}
+
+/* ---------- quiz ---------- */
+.quizwrap{background:var(--card);border:1px solid var(--line);border-radius:20px;
+  padding:clamp(22px,4vw,40px);box-shadow:var(--shadow)}
+.q-count{font-family:var(--mono);font-size:12px;letter-spacing:.1em;color:var(--ink-faint);font-weight:600;text-transform:uppercase}
+.q-scen{font-size:14.5px;color:var(--ink-soft);font-style:italic;margin:6px 0 0;font-family:var(--serif)}
+.q-text{font-size:clamp(19px,3vw,25px);letter-spacing:-.01em;font-weight:800;margin:12px 0 0;line-height:1.2;text-wrap:balance}
+.answers{display:grid;gap:11px;margin:22px 0 0}
+.answer{
+  text-align:left;display:flex;align-items:center;gap:13px;
+  padding:15px 17px;border-radius:13px;border:1.5px solid var(--line);
+  background:var(--paper);color:var(--ink);font-size:15.5px;font-weight:600;
+  transition:.14s;line-height:1.35;
+}
+.answer:hover:not(:disabled){border-color:var(--accent);background:var(--accent-wash)}
+.answer .key{
+  width:26px;height:26px;flex:none;border-radius:7px;border:1.5px solid var(--line-strong);
+  display:grid;place-items:center;font-family:var(--mono);font-size:12px;font-weight:700;color:var(--ink-soft);
+}
+.answer.correct{border-color:var(--good);background:var(--good-wash)}
+.answer.correct .key{background:var(--good);color:#fff;border-color:var(--good)}
+.answer.wrong{border-color:var(--bad);background:var(--bad-wash)}
+.answer.wrong .key{background:var(--bad);color:#fff;border-color:var(--bad)}
+.answer:disabled{cursor:default}
+.answer.dim{opacity:.5}
+.explain{
+  margin:18px 0 0;padding:15px 18px;border-radius:13px;border:1px solid var(--line);
+  background:var(--paper);font-size:14.5px;line-height:1.55;color:var(--ink-soft);
+  animation:rise .3s both;
+}
+.explain b{color:var(--ink)}
+.explain .verdict{font-weight:800;display:block;margin-bottom:3px}
+.explain .verdict.ok{color:var(--good)} .explain .verdict.no{color:var(--bad)}
+.quiz-foot{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:24px 0 0}
+.score-track{font-family:var(--mono);font-size:13px;color:var(--ink-faint);font-weight:600}
+
+/* ---------- result / credential ---------- */
+.result{text-align:center;padding:20px 0 0}
+.result .verdict-big{font-size:clamp(30px,6vw,50px);letter-spacing:-.03em;font-weight:850;margin:18px 0 0;line-height:1}
+.result .sub{color:var(--ink-soft);font-size:17px;margin:12px 0 0}
+.scorewheel{width:150px;height:150px;margin:8px auto 0;position:relative}
+.scorewheel .pct{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.scorewheel .pct b{font-size:38px;font-weight:850;letter-spacing:-.02em;font-family:var(--mono)}
+.scorewheel .pct span{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--ink-faint);text-transform:uppercase}
+
+/* credential card */
+.credential{
+  max-width:440px;margin:30px auto 0;text-align:left;position:relative;
+  background:
+    repeating-linear-gradient(45deg,color-mix(in srgb,var(--brass) 5%,transparent) 0 12px,transparent 12px 24px),
+    var(--card);
+  border:2px solid var(--brass);border-radius:18px;padding:24px;
+  box-shadow:var(--shadow-lg);overflow:hidden;
+}
+.credential::before{
+  content:"";position:absolute;inset:8px;border:1px solid color-mix(in srgb,var(--brass) 40%,transparent);
+  border-radius:12px;pointer-events:none;
+}
+.cred-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;position:relative}
+.cred-org{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--brass);font-weight:700}
+.cred-emoji{width:54px;height:54px;border-radius:12px;background:var(--brass-wash);border:1px solid var(--brass);display:grid;place-items:center;font-size:28px}
+.cred-title{font-size:26px;font-weight:850;letter-spacing:-.02em;margin:14px 0 0;line-height:1.05}
+.cred-sub{color:var(--ink-soft);font-size:14px;margin:4px 0 0}
+.cred-rows{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0 0;position:relative}
+.cred-rows .r .l{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);font-weight:600}
+.cred-rows .r .v{font-family:var(--mono);font-size:14px;font-weight:700;margin-top:2px}
+.cred-stamp{
+  position:absolute;bottom:16px;right:14px;width:92px;height:92px;border-radius:50%;
+  border:3px solid var(--stamp);color:var(--stamp);display:grid;place-items:center;text-align:center;
+  transform:rotate(-14deg);opacity:.9;font-family:var(--mono);font-weight:700;
+  font-size:11px;letter-spacing:.08em;line-height:1.15;text-transform:uppercase;
+  box-shadow:inset 0 0 0 1px var(--stamp);
+}
+.result-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:32px 0 0}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:60}
+
+/* ---------- wallet drawer ---------- */
+.scrim{position:fixed;inset:0;background:rgba(10,9,14,.5);z-index:50;opacity:0;animation:fade .2s both}
+@keyframes fade{to{opacity:1}}
+.drawer{
+  position:fixed;top:0;right:0;bottom:0;width:min(400px,92vw);z-index:51;
+  background:var(--paper);border-left:1px solid var(--line);box-shadow:var(--shadow-lg);
+  padding:24px;overflow-y:auto;animation:slide .28s cubic-bezier(.2,.7,.2,1) both;
+}
+@keyframes slide{from{transform:translateX(100%)}to{transform:none}}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.drawer-head h2{font-size:22px;font-weight:850;letter-spacing:-.02em;margin:0}
+.drawer .stat-row{display:flex;gap:10px;margin:18px 0}
+.statbox{flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px}
+.statbox .n{font-family:var(--mono);font-size:24px;font-weight:800;letter-spacing:-.02em}
+.statbox .l{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);font-weight:600;margin-top:2px}
+.wallet-item{
+  display:flex;align-items:center;gap:13px;padding:13px;border-radius:13px;
+  background:var(--card);border:1px solid var(--line);margin-bottom:10px;
+}
+.wallet-item .we{width:44px;height:44px;flex:none;border-radius:10px;background:var(--brass-wash);border:1px solid var(--brass);display:grid;place-items:center;font-size:22px}
+.wallet-item h4{margin:0;font-size:15px;font-weight:800;letter-spacing:-.01em}
+.wallet-item .m{font-family:var(--mono);font-size:11px;color:var(--ink-faint);margin-top:1px}
+.wallet-empty{text-align:center;padding:40px 20px;color:var(--ink-faint)}
+.wallet-empty .big{font-size:42px}
+.linkbtn{background:none;border:0;color:var(--accent);font-weight:700;font-size:13px;font-family:var(--mono)}
+.danger-link{color:var(--ink-faint);font-family:var(--mono);font-size:11px;background:none;border:0;margin-top:8px}
+.danger-link:hover{color:var(--bad)}
+
+footer{border-top:1px solid var(--line);margin-top:40px;padding:26px clamp(16px,4vw,40px);
+  text-align:center;color:var(--ink-faint);font-family:var(--mono);font-size:11.5px;letter-spacing:.03em}
+
+@media (max-width:560px){
+  .cred-rows{grid-template-columns:1fr}
+  .lesson-nav{flex-direction:column-reverse}
+  .hero{padding:38px 0 20px}
+}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <button class="brand" onclick="go('catalog')" aria-label="Home">
+    <span class="brand-mark">L</span>
+    <span style="text-align:left">
+      <span class="brand-name">LARP <b>Academy</b></span>
+      <span class="brand-sub" style="display:block">Institute of Applied Confidence</span>
+    </span>
+  </button>
+  <span class="spacer"></span>
+  <span class="xp-chip" title="Total XP earned"><span class="dot"></span><span id="xpVal">0</span> XP</span>
+  <button class="iconbtn" onclick="toggleTheme()" aria-label="Toggle theme" title="Toggle light/dark"><span id="themeIcon">◑</span></button>
+  <button class="iconbtn" onclick="openWallet()" aria-label="Open credential wallet" title="Your credentials">
+    🪪<span class="count" id="walletCount" hidden>0</span>
+  </button>
+</div>
+
+<main id="app"></main>
+
+<footer>
+  LARP ACADEMY · A PARODY · WE TEACH YOU JUST ENOUGH TO ENJOY THE CONVERSATION — NOT TO DECEIVE ANYONE
+</footer>
+
+<script>
+/* ============================================================
+   CONTENT LIBRARY
+   Each skill: code, emoji, category, difficulty(1-3), time,
+   blurb, lede, lessons[], quiz[]
+   Lesson: kicker, title, body(html-lite), terms[], drop, pitfall
+   Quiz: scenario?, q, options[], answer(idx), explain
+   ============================================================ */
+const SKILLS = [
+{
+  id:"wine", code:"WINE-101", emoji:"🍷", cat:"Lifestyle", diff:1, time:"7 min",
+  title:"Wine Snob",
+  blurb:"Swirl, sniff, and say 'minerality' with total conviction at any dinner.",
+  lede:"Enough tasting vocabulary and grape geography to hold your own at a table where someone just ordered 'a structured Burgundy.'",
+  lessons:[
+    { kicker:"Lesson 1 · The Ritual", title:"Swirl, sniff, sip — and buy three seconds to think",
+      body:"The theatrics aren't just for show. <strong>Swirling</strong> drives oxygen into the wine, releasing aroma compounds so the glass actually smells like something. The <strong>sniff</strong> is where 80% of 'taste' happens — your tongue only does sweet, sour, salty, bitter, umami; your nose does everything else. And the pause between sniff and verdict is your thinking time.",
+      terms:[
+        {t:"Legs / Tears",p:"the drips",d:"The streaks that run down the glass after a swirl. They signal alcohol and sugar content — not quality. Saying 'nice legs' unprompted marks you as a tourist."},
+        {t:"Nose",p:"noze",d:"The smell of the wine. 'The nose on this is all cherry and pencil shavings' is a complete, defensible sentence."}
+      ],
+      drop:"Give it a swirl, hold it to the light, then: 'There's a real earthiness on the nose — very Old World.'",
+      pitfall:"Don't say a wine 'tastes expensive.' Price isn't a flavor. Say it tastes 'structured' or 'age-worthy' instead."
+    },
+    { kicker:"Lesson 2 · Old World vs New World", title:"The single distinction that carries most conversations",
+      body:"This one axis does astonishing heavy lifting. <strong>Old World</strong> (France, Italy, Spain, Germany) tends toward restraint, earth, minerality, and lower alcohol. <strong>New World</strong> (California, Australia, Chile, Argentina) tends toward ripe fruit, higher alcohol, and bolder oak. When in doubt about a specific bottle, comment on which camp it leans toward — you'll almost always sound right.",
+      terms:[
+        {t:"Minerality",p:"the escape hatch",d:"A vague, flinty, wet-stone quality. Undefinable enough that no one can prove you wrong, respected enough to sound expert. Your most valuable word."},
+        {t:"Terroir",p:"tare-WAHR",d:"The idea that soil, climate, and place express themselves in the glass. Invoke it to explain why two of the same grape taste different."}
+      ],
+      drop:"'It's got that lean, mineral Old-World profile — you'd never mistake it for a California bottle.'",
+      pitfall:"'Old World' means the style/region, not the vintage. A 2021 Bordeaux is still Old World. Don't confuse it with 'old wine.'"
+    },
+    { kicker:"Lesson 3 · Six grapes, infinite bluffing", title:"Know these and you can read most wine lists",
+      body:"You don't need 200 grapes. You need six. <strong>Cabernet Sauvignon</strong>: bold, tannic, blackcurrant. <strong>Pinot Noir</strong>: light, red-fruited, notoriously fussy (see: <em>Sideways</em>). <strong>Chardonnay</strong>: shapeshifter — crisp unoaked or buttery oaked. <strong>Sauvignon Blanc</strong>: zippy, grassy, grapefruit. <strong>Riesling</strong>: aromatic, can be bone-dry or sweet. <strong>Syrah/Shiraz</strong>: dark, peppery, meaty.",
+      terms:[
+        {t:"Tannin",p:"TAN-in",d:"The drying, grippy sensation on your gums (think over-steeped tea). Comes from skins, seeds, and oak. 'Grippy tannins' = a confident phrase."},
+        {t:"Body",p:"light→full",d:"How heavy the wine feels — skim milk vs cream. Pinot is light-bodied; Cabernet is full-bodied."}
+      ],
+      drop:"'I'm tasting grippy tannins and dark fruit — I'd bet this is a Syrah, or a Cab with some age.'",
+      pitfall:"Chardonnay isn't automatically 'buttery.' That's the oaked style. Unoaked Chablis IS Chardonnay and it's crisp and steely."
+    }
+  ],
+  quiz:[
+    {scen:"A friend hands you a glass and asks what you think.",q:"You swirl the wine before smelling it. Why?",
+      options:["To check if it's corked","To aerate it and release aromas","To cool it down","To measure the alcohol"],answer:1,
+      explain:"Swirling introduces oxygen, which releases the aromatic compounds — the 'nose' does most of the tasting work."},
+    {q:"A wine is described as 'Old World.' What does that most likely signal?",
+      options:["It's a very old vintage","A restrained, earthy, mineral style from Europe","It's more expensive","It's a dessert wine"],answer:1,
+      explain:"Old World refers to traditional European regions and their typically leaner, earthier style — not the wine's age."},
+    {scen:"Someone pours a light, pale red that tastes of cherry and forest floor.",q:"Your best guess for the grape?",
+      options:["Cabernet Sauvignon","Syrah","Pinot Noir","Malbec"],answer:2,
+      explain:"Light body, pale color, and red cherry notes are the calling cards of Pinot Noir."},
+    {q:"That drying, gum-gripping sensation in a bold red is called…",
+      options:["Minerality","Tannin","Terroir","Legs"],answer:1,
+      explain:"Tannins create that astringent grip, most noticeable in young, full-bodied reds like Cabernet."},
+    {q:"Which word is your safest all-purpose bluff for a white wine you can't place?",
+      options:["Buttery","Minerality","Effervescent","Fortified"],answer:1,
+      explain:"'Minerality' is respected and pleasantly undefinable — hard to disprove, easy to nod along to."},
+    {scen:"The table is debating a buttery, oaky white.",q:"Which grape is most likely in the glass?",
+      options:["Sauvignon Blanc","Riesling","Oaked Chardonnay","Pinot Grigio"],answer:2,
+      explain:"That butter-and-oak profile is the signature of oaked Chardonnay; the others lean crisp and aromatic."}
+  ]
+},
+{
+  id:"film", code:"FILM-201", emoji:"🎬", cat:"Culture", diff:2, time:"8 min",
+  title:"Film Buff",
+  blurb:"Drop 'the cinematography was doing so much' and actually mean something by it.",
+  lede:"The vocabulary of directors, movements, and craft that lets you discuss a film like you went to school for it — or at least watched the Criterion extras.",
+  lessons:[
+    { kicker:"Lesson 1 · Talk craft, not plot", title:"Amateurs recap the story. Buffs discuss the choices.",
+      body:"The fastest tell of a film novice is summarizing what happened. The buff talks about <strong>decisions</strong>: framing, pacing, color, sound, performance. You don't need to have liked a movie — you need to identify what it was <em>trying</em> to do. 'It's a slow burn, but the restraint is the point' is a buff sentence about a movie you found boring.",
+      terms:[
+        {t:"Mise-en-scène",p:"MEEZ-on-sen",d:"Everything arranged within the frame — set, lighting, props, blocking, costume. The single most useful term for sounding like you studied film."},
+        {t:"Blocking",p:"BLOK-ing",d:"How actors are positioned and moved through a scene. 'The blocking in that dinner scene is doing all the emotional work.'"}
+      ],
+      drop:"'Forget the plot for a second — the mise-en-scène in the third act is telling you everything the dialogue won't.'",
+      pitfall:"Don't call every long take 'a Tarantino thing.' Long takes predate him by decades (see: Welles, Kubrick, Tarkovsky)."
+    },
+    { kicker:"Lesson 2 · The auteur cheat sheet", title:"A handful of directors covers most conversations",
+      body:"Attach a style to a name and you can always contribute. <strong>Kubrick</strong>: symmetry, one-point perspective, cold precision. <strong>Wes Anderson</strong>: dead-center framing, pastel palettes, dollhouse worlds. <strong>Tarantino</strong>: chapters, feet, needle-drops, dialogue. <strong>Villeneuve</strong>: monumental scale, silence, dread. <strong>Nolan</strong>: fractured time, practical effects, loud. <strong>A24</strong> isn't a director but functions as a vibe: elevated, unsettling, vibes-forward.",
+      terms:[
+        {t:"Auteur",p:"oh-TUR",d:"A director whose personal signature stamps every film. The 'auteur theory' says the director is the true author of a movie."},
+        {t:"Needle-drop",p:"—",d:"A pointed use of a pop song on the soundtrack. 'That needle-drop recontextualizes the whole scene.'"}
+      ],
+      drop:"'The symmetry is very Kubrick, but the warmth underneath it is pure Villeneuve.'",
+      pitfall:"'A24' is a distributor, not a genre. Calling a film 'so A24' is fine casually but a real buff knows it's a company."
+    },
+    { kicker:"Lesson 3 · Shots & cuts you can name on sight", title:"Five techniques that make you sound trained",
+      body:"<strong>Dutch angle</strong>: tilted frame = unease. <strong>Dolly zoom</strong>: background warps while subject stays put = vertigo/dread (Jaws, Vertigo). <strong>Match cut</strong>: two shots linked by shape or motion (bone→spaceship in <em>2001</em>). <strong>Chiaroscuro</strong>: high-contrast light and shadow. <strong>Diegetic sound</strong>: sound the characters can actually hear, vs. score they can't.",
+      terms:[
+        {t:"Diegetic",p:"dye-uh-JET-ik",d:"Existing inside the story's world. A radio the characters hear is diegetic; the orchestral score is non-diegetic."},
+        {t:"Dolly zoom",p:"—",d:"Camera tracks one way while the lens zooms the other. The unsettling 'the ground drops away' effect."}
+      ],
+      drop:"'That dolly zoom on his face — the whole world destabilizing while he stands still. Chef's kiss.'",
+      pitfall:"A 'Dutch angle' has nothing to do with the Netherlands — it's from 'Deutsch' (German Expressionism). Don't over-explain the etymology unprompted."
+    }
+  ],
+  quiz:[
+    {q:"'Mise-en-scène' refers to…",
+      options:["The plot's twist ending","Everything arranged within the frame","The film's marketing budget","The closing credits"],answer:1,
+      explain:"It's the total composition of what's in the shot: set, light, costume, blocking, props."},
+    {scen:"A character in a film hears a song playing on a jukebox in the scene.",q:"That music is…",
+      options:["Non-diegetic","Diegetic","A needle-drop score","Chiaroscuro"],answer:1,
+      explain:"Diegetic sound exists within the story world — the characters can hear it too."},
+    {q:"Dead-center framing, pastel palettes, and dollhouse symmetry are the signature of…",
+      options:["Christopher Nolan","Denis Villeneuve","Wes Anderson","Quentin Tarantino"],answer:2,
+      explain:"That meticulous, symmetrical, storybook look is Wes Anderson's calling card."},
+    {scen:"You want to sound insightful about a film you found slow and uneventful.",q:"Best move?",
+      options:["Say the plot made no sense","Say the restraint and slow burn were deliberate choices","Recap the ending in detail","Compare it to a superhero movie"],answer:1,
+      explain:"Buffs discuss intent and craft, not just whether they were entertained. Naming the choice reads as insight."},
+    {q:"The effect where the background warps while the subject stays fixed — creating vertigo — is a…",
+      options:["Match cut","Dolly zoom","Dutch angle","Jump cut"],answer:1,
+      explain:"The dolly zoom (aka 'Vertigo effect') moves the camera and zooms the lens in opposite directions."},
+    {q:"What is 'A24' actually?",
+      options:["A famous director","A film genre","A distribution/production company","A camera model"],answer:2,
+      explain:"A24 is a studio/distributor with a recognizable sensibility — not a genre or a person."}
+  ]
+},
+{
+  id:"coffee", code:"BREW-101", emoji:"☕", cat:"Lifestyle", diff:1, time:"6 min",
+  title:"Specialty Coffee Nerd",
+  blurb:"Discuss 'washed Ethiopians' and 'extraction' without owning a single scale (yet).",
+  lede:"The tasting language and brewing basics to survive any third-wave café conversation about single-origin beans and pour-over ratios.",
+  lessons:[
+    { kicker:"Lesson 1 · Origin & process", title:"Where the bean grew, and what happened after picking",
+      body:"Two facts define a specialty coffee: its <strong>origin</strong> and its <strong>process</strong>. Origin gives you geography of flavor — <em>Ethiopian</em> beans lean floral and fruity; <em>Colombian</em> balanced and caramelly; <em>Sumatran</em> earthy and heavy. <strong>Process</strong> is what happens to the fruit after picking: <em>washed</em> (clean, bright, acidic), <em>natural</em> (fruity, wild, boozy), <em>honey</em> (in between).",
+      terms:[
+        {t:"Single-origin",p:"—",d:"Coffee from one place, not blended. Lets you taste the terroir — yes, coffee people borrowed 'terroir' from wine too."},
+        {t:"Washed vs Natural",p:"—",d:"The two main processes. Washed = clean and bright. Natural = the fruit dries on the bean, giving berry-forward, funky flavor."}
+      ],
+      drop:"'Is this a washed or natural process? The berry note tastes natural to me — very Ethiopian.'",
+      pitfall:"'Dark roast' ≠ 'strong.' Dark roasts often have LESS caffeine and mute origin flavor. Specialty coffee usually roasts lighter."
+    },
+    { kicker:"Lesson 2 · Extraction is everything", title:"The one concept baristas actually argue about",
+      body:"Great coffee is a <strong>ratio + time</strong> problem. <strong>Under-extracted</strong> coffee (too fast, too coarse) tastes sour and thin. <strong>Over-extracted</strong> (too slow, too fine) tastes bitter and hollow. The sweet spot is balanced and sweet. The lever you control is <strong>grind size</strong>: finer = slower = more extraction. This single framework explains almost every 'why does my coffee taste bad' complaint.",
+      terms:[
+        {t:"Extraction",p:"—",d:"How much flavor is dissolved out of the grounds. Too little = sour, too much = bitter. Everything else is in service of this."},
+        {t:"Brew ratio",p:"—",d:"Coffee-to-water, like 1:16 (1g coffee to 16g water). Saying your ratio out loud is a core nerd signal."}
+      ],
+      drop:"'Tastes a touch sour to me — probably slightly under-extracted. I'd grind a little finer.'",
+      pitfall:"Don't blame the beans first. 90% of bad home coffee is grind size and ratio, not the coffee itself."
+    },
+    { kicker:"Lesson 3 · Order like a regular", title:"Espresso drinks, demystified",
+      body:"It's mostly milk math. <strong>Espresso</strong>: the concentrated shot. <strong>Macchiato</strong>: espresso 'stained' with a dot of milk. <strong>Cortado</strong>: equal espresso and warm milk. <strong>Flat white</strong>: espresso + thin microfoam, milkier than a cortado, less foam than a latte. <strong>Cappuccino</strong>: equal parts espresso, steamed milk, foam. <strong>Latte</strong>: the milkiest. Knowing a cortado exists is 80% of the credibility.",
+      terms:[
+        {t:"Microfoam",p:"—",d:"Velvety, paint-like steamed milk with tiny bubbles — the good stuff for latte art. Not the dry, bubbly foam of a bad cappuccino."},
+        {t:"Ristretto",p:"ris-TRET-oh",d:"A 'restricted' shorter espresso shot — sweeter, more concentrated. Ordering one signals you're paying attention."}
+      ],
+      drop:"'I'll do a cortado — I want to actually taste the espresso, not drown it in milk.'",
+      pitfall:"A flat white is not 'just a small latte.' It has less foam and a higher coffee-to-milk ratio. Baristas notice."
+    }
+  ],
+  quiz:[
+    {scen:"A café menu lists a 'natural process Ethiopian.'",q:"What flavor should you expect to praise?",
+      options:["Earthy and smoky","Bright, clean, and acidic","Fruity, berry-forward, and wild","Nutty and mild"],answer:2,
+      explain:"Natural process dries the fruit on the bean, giving big berry and 'funky' flavors — classic for Ethiopian coffees."},
+    {q:"Your coffee tastes sour and thin. Most likely cause?",
+      options:["It's over-extracted","It's under-extracted","Too much caffeine","The milk is bad"],answer:1,
+      explain:"Sour and thin = under-extraction. Grind finer or brew longer to pull more flavor out."},
+    {q:"To increase extraction, you should grind…",
+      options:["Coarser","Finer","It doesn't matter","Only in the morning"],answer:1,
+      explain:"Finer grounds slow water flow and expose more surface area, increasing extraction."},
+    {q:"A 'cortado' is…",
+      options:["A giant milky latte","Equal parts espresso and warm milk","Black drip coffee","Espresso with whipped cream"],answer:1,
+      explain:"A cortado is roughly 1:1 espresso to steamed milk — small, balanced, coffee-forward."},
+    {q:"Which statement would a specialty-coffee person actually endorse?",
+      options:["Dark roast always means stronger and more caffeine","A 1:16 brew ratio is a reasonable starting point","Grind size doesn't affect flavor","Single-origin means it's a blend"],answer:1,
+      explain:"1:16 (coffee:water) is a standard pour-over starting ratio. The others are common myths."},
+    {scen:"A friend's home coffee tastes bitter and hollow.",q:"Your first suggestion?",
+      options:["Buy more expensive beans","Grind coarser or shorten the brew","Add more coffee","Use hotter-than-boiling water"],answer:1,
+      explain:"Bitter and hollow points to over-extraction — grind coarser or reduce brew time before blaming the beans."}
+  ]
+},
+{
+  id:"phil", code:"PHIL-301", emoji:"🧠", cat:"Culture", diff:3, time:"9 min",
+  title:"Philosophy Bro",
+  blurb:"Invoke Nietzsche and 'the categorical imperative' at parties without getting cornered.",
+  lede:"The thinkers, isms, and one-line hooks to survive a 1am dorm-room debate — with just enough real substance to mean it.",
+  lessons:[
+    { kicker:"Lesson 1 · The big three ethical frameworks", title:"Almost every moral argument is one of these three",
+      body:"Learn these and you can classify any debate. <strong>Consequentialism</strong> (esp. Utilitarianism, Mill/Bentham): the right act maximizes good outcomes — 'the greatest good for the greatest number.' <strong>Deontology</strong> (Kant): morality is about duties and rules, regardless of outcome — some things are just wrong. <strong>Virtue ethics</strong> (Aristotle): focus on character — what would a good person do? The power move is naming which framework someone is unconsciously arguing from.",
+      terms:[
+        {t:"Categorical imperative",p:"Kant's big idea",d:"Act only on principles you'd will to be universal law. Roughly: 'what if everyone did that?' Treat people as ends, never merely as means."},
+        {t:"Utilitarianism",p:"—",d:"Maximize total wellbeing. Clean and powerful, but leads to the uncomfortable trolley-problem edge cases."}
+      ],
+      drop:"'You're making a consequentialist argument, but I think this is actually a deontological question — some things are wrong regardless of outcome.'",
+      pitfall:"Don't conflate 'utilitarian' with 'practical/efficient.' It's a specific ethics of maximizing wellbeing, not a synonym for 'no-frills.'"
+    },
+    { kicker:"Lesson 2 · Nietzsche without embarrassing yourself", title:"The most quoted, most misquoted philosopher",
+      body:"'God is dead' is <strong>not</strong> a celebration — it's a warning that Europe had lost its shared source of meaning and now had to build its own or fall into nihilism. Key ideas: the <strong>Übermensch</strong> (a person who creates their own values), <strong>will to power</strong> (the drive to grow and master, not just survive), and <strong>ressentiment</strong> (morality born from envy of the strong). He's a critic of herd morality, not a self-help guru.",
+      terms:[
+        {t:"Nihilism",p:"NYE-il-izm",d:"The view that life has no inherent meaning or value. Nietzsche saw it as a crisis to overcome, not an endpoint to embrace."},
+        {t:"Übermensch",p:"OO-ber-mensh",d:"The 'overman' who creates their own values after the death of God. Not a superhero — a philosophical ideal."}
+      ],
+      drop:"'When Nietzsche says God is dead, he's not gloating — he's asking a terrifying question: where does meaning come from now?'",
+      pitfall:"Never present Nietzsche as endorsing cruelty or 'might makes right.' That's the caricature (and the propaganda misreading) — he's diagnosing morality, not prescribing brutality."
+    },
+    { kicker:"Lesson 3 · Existentialism & the -isms grab bag", title:"Freedom, absurdity, and knowing your camps",
+      body:"<strong>Existentialism</strong> (Sartre): 'existence precedes essence' — there's no pre-set human purpose, so you're radically free and radically responsible. <strong>Absurdism</strong> (Camus): life has no inherent meaning and we crave it anyway; the response is to live fully in spite of it (see: Sisyphus, happy). Quick tags: <strong>empiricism</strong> (knowledge from experience), <strong>rationalism</strong> (from reason), <strong>stoicism</strong> (control what you can, accept what you can't), <strong>epistemology</strong> (the study of knowledge itself).",
+      terms:[
+        {t:"Existence precedes essence",p:"Sartre",d:"We exist first, then define ourselves through choices. There's no blueprint you were built to fulfill."},
+        {t:"The Absurd",p:"Camus",d:"The clash between our hunger for meaning and a silent, indifferent universe. Camus says: rebel and live anyway."}
+      ],
+      drop:"'That's a very Camus position — you're accepting the absurd but choosing to engage fully anyway.'",
+      pitfall:"Stoicism ≠ suppressing all emotion. It's about not being controlled by things outside your power — a subtle but important difference."
+    }
+  ],
+  quiz:[
+    {scen:"Someone argues: 'We should do whatever produces the most happiness overall.'",q:"Which framework is this?",
+      options:["Deontology","Utilitarianism / consequentialism","Virtue ethics","Stoicism"],answer:1,
+      explain:"Maximizing overall good outcomes is the core of consequentialism, of which utilitarianism is the classic form."},
+    {q:"Kant's 'categorical imperative' roughly asks…",
+      options:["Will your action to be a universal law","Maximize total happiness","Follow your gut","Do what a virtuous hero would do"],answer:0,
+      explain:"Kant: act only on principles you could will everyone to follow — and treat people as ends, not merely means."},
+    {q:"When Nietzsche wrote 'God is dead,' he meant it as…",
+      options:["A triumphant celebration of atheism","A warning about the collapse of shared meaning","A literal news report","An endorsement of cruelty"],answer:1,
+      explain:"It's a diagnosis of a looming crisis of meaning (nihilism) that societies would need to answer — not a cheer."},
+    {q:"'Existence precedes essence' is the slogan of…",
+      options:["Stoicism","Empiricism","Existentialism (Sartre)","Utilitarianism"],answer:2,
+      explain:"Sartre's line: humans exist first and create their essence through choices — no preassigned purpose."},
+    {scen:"A friend says the universe is meaningless but insists on living passionately anyway.",q:"Which thinker fits best?",
+      options:["Kant","Camus","Bentham","Aristotle"],answer:1,
+      explain:"That's Camus's absurdism — embracing life fully despite its lack of inherent meaning."},
+    {q:"Which is the most accurate one-liner for Stoicism?",
+      options:["Feel nothing, ever","Control what you can, accept what you can't","Maximize pleasure","Rules matter more than outcomes"],answer:1,
+      explain:"Stoicism centers on distinguishing what's in your control from what isn't — not on erasing emotion."}
+  ]
+},
+{
+  id:"f1", code:"GRID-101", emoji:"🏎️", cat:"Sports", diff:2, time:"7 min",
+  title:"Formula 1 Fan",
+  blurb:"Say 'the undercut worked perfectly' at the exact right moment and get nods.",
+  lede:"Strategy, jargon, and the grid politics to sound like you've watched every race this season — even the boring Sunday you slept through.",
+  lessons:[
+    { kicker:"Lesson 1 · The race is won in the pits", title:"Strategy is the real game — learn the two key moves",
+      body:"F1 races are chess with tires. The two moves you must know: the <strong>undercut</strong> — pit BEFORE the car ahead, put on fresh tires, and use their speed to jump ahead when your rival finally pits. And the <strong>overcut</strong> — stay out LONGER on old tires (useful when the track's clear or tires hold up), hoping to leapfrog during their stop. 'The undercut is powerful here' is a phrase you can deploy in roughly every race.",
+      terms:[
+        {t:"Undercut",p:"—",d:"Pitting earlier than a rival to gain time on fresh tires and jump them. The most-cited strategy term in the sport."},
+        {t:"Pit window",p:"—",d:"The range of laps where stopping makes strategic sense. 'They're into the pit window now' = it's decision time."}
+      ],
+      drop:"'If they pit now for the undercut, they've got a real shot at jumping him — fresh tires, clean air.'",
+      pitfall:"Don't say a driver 'just needs to drive faster.' At this level pace is tire management and strategy — flooring it destroys the tires."
+    },
+    { kicker:"Lesson 2 · Tires, DRS, and the tools of overtaking", title:"Why can't they just pass? Because physics.",
+      body:"Tires come in compounds — <strong>soft</strong> (fast but wears quickly), <strong>medium</strong>, <strong>hard</strong> (slow but durable). Managing 'deg' (degradation) is the whole art. <strong>DRS</strong> (Drag Reduction System) opens a flap in the rear wing on straights to help the following car pass — but only within 1 second of the car ahead, in designated zones. <strong>Dirty air</strong> — turbulence behind a car — makes following closely hard, which is why overtaking is a genuine skill.",
+      terms:[
+        {t:"Deg",p:"deg",d:"Short for tire degradation — how fast the tires lose grip. 'High-deg circuit' means strategy matters more."},
+        {t:"DRS",p:"D-R-S",d:"A driver-activated rear-wing flap that cuts drag on straights to aid overtaking, allowed within 1s of the car ahead."}
+      ],
+      drop:"'He's got DRS and he's within a second — this is his best chance before the tires fall off a cliff.'",
+      pitfall:"DRS isn't a magic 'boost button' available anytime. It only works in set zones, and only when you're close enough behind."
+    },
+    { kicker:"Lesson 3 · The grid & the politics", title:"Names, teams, and the human drama",
+      body:"You need a few reference points. <strong>Max Verstappen</strong> (Red Bull) — the dominant force of the era. <strong>Lewis Hamilton</strong> — seven-time champion, now at Ferrari, the sport's biggest name. <strong>Ferrari</strong> — the most romantic, most heartbreak-prone team ('Ferrari strategy' is a punchline). The <strong>constructors' championship</strong> is the team title; the <strong>drivers' championship</strong> is individual. And 'team orders' — when a team tells one driver to let the other pass — is the sport's endless source of drama.",
+      terms:[
+        {t:"Constructors' championship",p:"—",d:"The season-long team title (both cars' points combined), separate from the drivers' championship. It's where the prize money is."},
+        {t:"Team orders",p:"—",d:"Instructions to manipulate the drivers' finishing order for team benefit. Controversial, legal, and endlessly debated."}
+      ],
+      drop:"'Classic Ferrari — the pace was there but the strategy call cost them the podium.'",
+      pitfall:"'Pole position' is qualifying first (starting spot), not winning the race. Don't mix up pole with the win."
+    }
+  ],
+  quiz:[
+    {q:"A driver pits early for fresh tires to leapfrog a rival ahead. This strategy is called…",
+      options:["The overcut","The undercut","The safety car","Dirty air"],answer:1,
+      explain:"Pitting first for fresh tires to jump a rival on their later stop is the undercut."},
+    {q:"DRS can be used…",
+      options:["Anywhere, anytime the driver wants","Only in designated zones, within 1s of the car ahead","Only in the rain","Only on the final lap"],answer:1,
+      explain:"DRS opens the rear wing to cut drag, but only in set zones and only when within one second of the car in front."},
+    {scen:"A commentator mentions a 'high-deg circuit.'",q:"What does this affect most?",
+      options:["Ticket prices","How fast tires wear, making strategy crucial","The national anthem","Engine sound"],answer:1,
+      explain:"'Deg' is tire degradation; high-deg tracks punish tires, so tire and strategy management dominate."},
+    {q:"Soft tires, compared with hard tires, are…",
+      options:["Slower but longer-lasting","Faster but wear out quicker","Only used in the rain","Illegal in qualifying"],answer:1,
+      explain:"Softer compounds give more grip and speed but degrade faster — the core trade-off of tire strategy."},
+    {q:"The 'constructors' championship' is awarded to…",
+      options:["The fastest single lap","The team, combining both cars' points","The best rookie","The pole-sitter"],answer:1,
+      explain:"It's the team title based on both drivers' combined points — distinct from the individual drivers' championship."},
+    {scen:"A car qualifies fastest on Saturday.",q:"What has it earned?",
+      options:["The race win","Pole position (starts first)","The constructors' title","An extra pit stop"],answer:1,
+      explain:"Fastest in qualifying earns pole position — the front starting spot, not the win itself."}
+  ]
+},
+{
+  id:"startup", code:"SEED-404", emoji:"🚀", cat:"Business", diff:2, time:"8 min",
+  title:"Startup Founder",
+  blurb:"Talk 'PMF,' 'burn,' and 'we're pre-revenue but the TAM is massive' with a straight face.",
+  lede:"The vocabulary of pitch decks, cap tables, and LinkedIn thought-leadership — plus the sincere ideas hiding under the buzzwords.",
+  lessons:[
+    { kicker:"Lesson 1 · The holy grail: product-market fit", title:"Everything orbits PMF",
+      body:"<strong>Product-market fit (PMF)</strong> is the moment a product satisfies a strong market demand — customers pull it out of your hands, retention holds, growth feels like it happens <em>to</em> you. Before PMF, you're searching; after, you're scaling. Marc Andreessen's famous line: you can always <em>feel</em> when you have it. The honest version under the buzzword: are people actually using this, coming back, and telling friends — or are you the only one who cares?",
+      terms:[
+        {t:"PMF",p:"—",d:"Product-market fit. The single most important milestone; almost every other metric is a proxy for whether you have it."},
+        {t:"Retention",p:"—",d:"Do users keep coming back? The truest signal of PMF — flashy signups mean little if everyone leaves."}
+      ],
+      drop:"'The growth is nice, but I'd want to see the retention curve flatten before I'd call it product-market fit.'",
+      pitfall:"Don't confuse fundraising with success. Raising money isn't traction — plenty of well-funded companies never find PMF."
+    },
+    { kicker:"Lesson 2 · Money words: burn, runway, TAM", title:"Talk about money like you've seen a cap table",
+      body:"<strong>Burn rate</strong>: how much cash you lose per month. <strong>Runway</strong>: months of cash left before you're out (cash ÷ burn). <strong>TAM/SAM/SOM</strong>: Total, Serviceable, and Obtainable market — the nested circles of 'how big could this get.' <strong>ARR/MRR</strong>: annual/monthly recurring revenue, the lifeblood metric of subscription businesses. <strong>Dilution</strong>: the shrinking of your ownership % each time you raise. Say 'runway' correctly once and you're in the club.",
+      terms:[
+        {t:"Runway",p:"—",d:"How long until the company runs out of cash at current burn. '18 months of runway' is a complete, credible sentence."},
+        {t:"TAM",p:"tam",d:"Total Addressable Market — the whole pie if you captured everyone. Founders love inflating it; investors love discounting it."}
+      ],
+      drop:"'The burn's manageable — they've got about 18 months of runway to prove out the enterprise motion.'",
+      pitfall:"A giant TAM alone impresses no one savvy. '$1T market' is a red flag if you can't explain your wedge into it."
+    },
+    { kicker:"Lesson 3 · Fundraising theater", title:"Seed, Series A, and the ritual of the raise",
+      body:"Funding goes in named rounds: <strong>pre-seed / seed</strong> (idea and early traction), <strong>Series A</strong> (proven PMF, now scale), then B, C, and on. A <strong>valuation</strong> is what investors price the company at; a <strong>term sheet</strong> is the offer. <strong>VCs</strong> want outlier 10x+ returns, so they optimize for huge outcomes, not safe ones. The buzzword-free truth: a raise is selling a slice of the future for cash to grow faster than revenue alone allows — a bet, not a trophy.",
+      terms:[
+        {t:"Series A",p:"—",d:"The first big priced round, usually after you've shown real product-market fit and are ready to scale go-to-market."},
+        {t:"Term sheet",p:"—",d:"A non-binding outline of a deal's key terms (valuation, ownership, control) before the full legal paperwork."}
+      ],
+      drop:"'They raised a seed on the strength of the founding team, but the Series A will hinge on real retention data.'",
+      pitfall:"Don't treat a high valuation as pure good news — it raises the bar for your next round and can lead to a painful 'down round.'"
+    }
+  ],
+  quiz:[
+    {q:"'Product-market fit' is best described as…",
+      options:["Having a finished product","A strong market pulling your product out of your hands","Raising a big round","A great logo"],answer:1,
+      explain:"PMF is when real demand clearly exists — strong usage, retention, and word of mouth — not just a shipped product."},
+    {q:"If a company has $1M in the bank and burns $100k/month, its runway is…",
+      options:["1 month","10 months","100 months","Infinite"],answer:1,
+      explain:"Runway = cash ÷ burn = $1M ÷ $100k = 10 months."},
+    {q:"'TAM' stands for…",
+      options:["Total Addressable Market","Typical Annual Margin","Time And Money","Total Asset Management"],answer:0,
+      explain:"TAM is the Total Addressable Market — the full size of the opportunity if you captured everyone."},
+    {scen:"A founder brags they just closed a huge funding round.",q:"What does a savvy listener know this does NOT prove?",
+      options:["That they have money to spend","That they have product-market fit","That they raised capital","That investors were interested"],answer:1,
+      explain:"Funding is fuel, not fit. Plenty of well-capitalized startups never find real product-market fit."},
+    {q:"Which metric best signals genuine product-market fit?",
+      options:["Number of press mentions","Strong user retention over time","Total money raised","Twitter followers"],answer:1,
+      explain:"Retention — people coming back — is the hardest-to-fake signal that a product truly fits its market."},
+    {q:"A 'term sheet' is…",
+      options:["A list of company vocabulary","A non-binding outline of an investment deal's key terms","The final legal contract","A quarterly report"],answer:1,
+      explain:"It's the preliminary, mostly non-binding summary of deal terms that precedes full legal documents."}
+  ]
+}
+];
+
+const DIFF_LABEL = {1:"Beginner",2:"Intermediate",3:"Advanced"};
+const CATS = ["All", ...Array.from(new Set(SKILLS.map(s=>s.cat)))];
+
+/* ============================================================
+   STATE + PERSISTENCE
+   ============================================================ */
+const STORE_KEY = "larp-academy-v1";
+let store = load();
+function load(){
+  try{ const r = JSON.parse(localStorage.getItem(STORE_KEY)); if(r) return r; }catch(e){}
+  return { xp:0, completed:{} }; // completed[id] = {score,total,date,pct}
+}
+function save(){ try{ localStorage.setItem(STORE_KEY, JSON.stringify(store)); }catch(e){} }
+
+let route = {view:"catalog"};
+let filter = "All";
+
+/* per-session working state for an in-progress course */
+let session = null; // {skill, lessonIx, quizIx, answers[], score, phase}
+
+/* ============================================================
+   ROUTER
+   ============================================================ */
+function go(view, arg){
+  route = {view, arg};
+  render();
+  window.scrollTo({top:0, behavior:"instant"});
+}
+function render(){
+  updateChrome();
+  const app = document.getElementById("app");
+  if(route.view==="catalog") app.innerHTML = viewCatalog();
+  else if(route.view==="course") app.innerHTML = viewCourse();
+  else if(route.view==="quiz") app.innerHTML = viewQuiz();
+  else if(route.view==="result") app.innerHTML = viewResult();
+  // re-bind after innerHTML swap
+  if(route.view==="course") bindCourse();
+}
+function updateChrome(){
+  document.getElementById("xpVal").textContent = store.xp.toLocaleString();
+  const n = Object.keys(store.completed).length;
+  const wc = document.getElementById("walletCount");
+  wc.hidden = n===0; wc.textContent = n;
+}
+
+/* ============================================================
+   VIEW: CATALOG
+   ============================================================ */
+function viewCatalog(){
+  const done = Object.keys(store.completed).length;
+  const chips = CATS.map(c=>`<button class="chip" aria-pressed="${c===filter}" onclick="setFilter('${c}')">${c}</button>`).join("");
+  const list = SKILLS.filter(s=>filter==="All"||s.cat===filter).map(cardHTML).join("");
+  return `
+  <section class="view">
+    <div class="hero">
+      <span class="eyebrow">Est. 2 minutes ago · Accreditation pending forever</span>
+      <h1>Learn just enough to <span class="hl">fake it</span> — then actually like it.</h1>
+      <p>Pick a skill, breeze through a few bite-sized lessons, pass the challenge, and collect a wholly unofficial credential. The bluff gets you in the door; the real knowledge is the twist.</p>
+      <div class="disclaimer">
+        <span>⚠︎</span>
+        <span>A comedy about internet expertise. The lessons are genuinely accurate — but the "credentials" are a joke. Don't use them to mislead anyone who's trusting you (doctors, mechanics, and juries deserve the real thing).</span>
+      </div>
+    </div>
+    ${done? `<div class="eyebrow" style="margin-top:6px">You've earned ${done} credential${done>1?"s":""} · ${store.xp.toLocaleString()} XP banked</div>`:""}
+    <div class="catbar">${chips}</div>
+    <div class="grid">${list}</div>
+  </section>`;
+}
+function cardHTML(s){
+  const c = store.completed[s.id];
+  return `
+  <button class="skill ${c?"done":""}" onclick="openCourse('${s.id}')">
+    ${c?`<span class="stamp-badge">Certified</span>`:""}
+    <div class="skill-top">
+      <span class="skill-emoji">${s.emoji}</span>
+      <span class="skill-code">${s.code}</span>
+    </div>
+    <div>
+      <h3>${s.title}</h3>
+      <p style="margin-top:6px">${s.blurb}</p>
+    </div>
+    <div class="skill-meta">
+      <span class="tag diff-${s.diff}">${DIFF_LABEL[s.diff]}</span>
+      <span class="tag">${s.time}</span>
+      <span class="tag">${s.lessons.length} lessons</span>
+    </div>
+    <div class="skill-cta">
+      <span>${c?`Aced · ${c.pct}%`:"Start bluffing"}</span>
+      <span class="arrow">→</span>
+    </div>
+  </button>`;
+}
+function setFilter(c){ filter=c; render(); }
+
+/* ============================================================
+   VIEW: COURSE (lessons)
+   ============================================================ */
+function openCourse(id){
+  const skill = SKILLS.find(s=>s.id===id);
+  session = { skill, lessonIx:0, quizIx:0, answers:[], score:0, phase:"lesson" };
+  go("course");
+}
+function viewCourse(){
+  const {skill, lessonIx} = session;
+  const L = skill.lessons[lessonIx];
+  const total = skill.lessons.length;
+  const segs = skill.lessons.map((_,i)=>{
+    const cls = i<lessonIx?"filled":(i===lessonIx?"current":"");
+    return `<span class="seg ${cls}"></span>`;
+  }).join("");
+  const terms = L.terms.map(t=>`
+    <div class="term">
+      <dt>${t.t}</dt><span class="pron">${t.p||""}</span>
+      <dd>${t.d}</dd>
+    </div>`).join("");
+  const last = lessonIx===total-1;
+  return `
+  <section class="view">
+    <button class="crumb" onclick="go('catalog')">← Academy catalog</button>
+    <div class="course-head">
+      <span class="skill-emoji">${skill.emoji}</span>
+      <div>
+        <span class="skill-code">${skill.code} · ${DIFF_LABEL[skill.diff]}</span>
+        <h2>${skill.title}</h2>
+        <p class="lede">${skill.lede}</p>
+      </div>
+    </div>
+    <div class="progress-rail" aria-label="Lesson ${lessonIx+1} of ${total}">${segs}</div>
+    <article class="lesson">
+      <span class="kicker">${L.kicker}</span>
+      <h3>${L.title}</h3>
+      <div class="body">${L.body}</div>
+      <dl class="termbox">${terms}</dl>
+      <div class="dropbox">
+        <span class="lab">◆ How to drop it in conversation</span>
+        <p class="quote">"${L.drop}"</p>
+      </div>
+      <div class="pitfall"><span class="lab">Don't:</span><span>${L.pitfall}</span></div>
+      <div class="lesson-nav">
+        ${lessonIx>0?`<button class="btn btn-ghost" onclick="prevLesson()">← Back</button>`:`<button class="btn btn-ghost" onclick="go('catalog')">Exit</button>`}
+        <button class="btn btn-primary" onclick="nextLesson()">
+          ${last?"Take the challenge →":"Next lesson →"}
+        </button>
+      </div>
+    </article>
+  </section>`;
+}
+function bindCourse(){ /* reserved for keyboard nav hooks */ }
+function nextLesson(){
+  if(session.lessonIx < session.skill.lessons.length-1){ session.lessonIx++; go("course"); }
+  else { session.phase="quiz"; session.quizIx=0; session.answers=[]; session.score=0; go("quiz"); }
+}
+function prevLesson(){ if(session.lessonIx>0){ session.lessonIx--; go("course"); } }
+
+/* ============================================================
+   VIEW: QUIZ
+   ============================================================ */
+let answered = false;
+function viewQuiz(){
+  answered = false;
+  const {skill, quizIx, score} = session;
+  const Q = skill.quiz[quizIx];
+  const total = skill.quiz.length;
+  const keys = ["A","B","C","D","E"];
+  const opts = Q.options.map((o,i)=>`
+    <button class="answer" id="ans-${i}" onclick="pick(${i})">
+      <span class="key">${keys[i]}</span><span>${o}</span>
+    </button>`).join("");
+  return `
+  <section class="view">
+    <button class="crumb" onclick="if(confirm('Leave the challenge? Progress on this quiz is lost.')) go('catalog')">← Give up (understandable)</button>
+    <div class="course-head" style="align-items:center">
+      <span class="skill-emoji">${skill.emoji}</span>
+      <div>
+        <span class="skill-code">${skill.code} · Challenge</span>
+        <h2 style="font-size:26px">${skill.title}</h2>
+      </div>
+    </div>
+    <div class="quizwrap">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <span class="q-count">Question ${quizIx+1} / ${total}</span>
+        <span class="score-track">✓ ${score} correct</span>
+      </div>
+      ${Q.scen?`<p class="q-scen">“${Q.scen}”</p>`:""}
+      <h3 class="q-text">${Q.q}</h3>
+      <div class="answers" id="answers">${opts}</div>
+      <div id="explainSlot"></div>
+      <div class="quiz-foot" id="quizFoot"></div>
+    </div>
+  </section>`;
+}
+function pick(i){
+  if(answered) return;
+  answered = true;
+  const {skill, quizIx} = session;
+  const Q = skill.quiz[quizIx];
+  const correct = i===Q.answer;
+  if(correct) session.score++;
+  session.answers[quizIx] = i;
+  // paint answers
+  skill.quiz[quizIx].options.forEach((_,ix)=>{
+    const el = document.getElementById("ans-"+ix);
+    el.disabled = true;
+    if(ix===Q.answer) el.classList.add("correct");
+    else if(ix===i) el.classList.add("wrong");
+    else el.classList.add("dim");
+  });
+  // explanation
+  document.getElementById("explainSlot").innerHTML = `
+    <div class="explain">
+      <span class="verdict ${correct?"ok":"no"}">${correct?"✓ Nailed it.":"✗ Not quite."}</span>
+      ${Q.explain}
+    </div>`;
+  const last = quizIx===skill.quiz.length-1;
+  document.getElementById("quizFoot").innerHTML = `
+    <span class="score-track">${session.score} / ${skill.quiz.length} so far</span>
+    <button class="btn btn-primary" onclick="nextQuiz()">${last?"See your results →":"Next question →"}</button>`;
+}
+function nextQuiz(){
+  if(session.quizIx < session.skill.quiz.length-1){ session.quizIx++; go("quiz"); }
+  else finishCourse();
+}
+
+/* ============================================================
+   FINISH + RESULT
+   ============================================================ */
+function finishCourse(){
+  const {skill, score} = session;
+  const total = skill.quiz.length;
+  const pct = Math.round(score/total*100);
+  const passed = pct>=70;
+  session.pct = pct; session.passed = passed;
+  if(passed){
+    const prev = store.completed[skill.id];
+    // XP: base for passing + per correct; only award the delta of best score to keep it honest-ish
+    const earned = 40 + score*10;
+    if(!prev || pct>prev.pct){
+      if(!prev) store.xp += earned;
+      else store.xp += Math.max(0,(pct-prev.pct)); // small top-up for improving
+      store.completed[skill.id] = { score, total, pct, date: todayStr(), earned };
+      save();
+    }
+  }
+  go("result");
+}
+function viewResult(){
+  const {skill, score, pct, passed} = session;
+  const total = skill.quiz.length;
+  const rec = store.completed[skill.id];
+  const circ = 2*Math.PI*54;
+  const dash = circ*(pct/100);
+  const wheelColor = passed? "var(--brass)" : "var(--bad)";
+  const headline = pct===100?"Flawless. Insufferable. Perfect."
+                  : passed? "Certified. Go forth and bluff responsibly."
+                  : "So close — a quick review and you've got it.";
+  const sub = passed
+    ? `You scored ${score}/${total}. Your credential has been added to your wallet.`
+    : `You scored ${score}/${total}. You need 70% to certify — skim the lessons and run it back.`;
+  const cred = passed? credentialHTML(skill, rec||{pct,date:todayStr()}) : "";
+  return `
+  <section class="view result">
+    <span class="eyebrow">${skill.code} · Challenge complete</span>
+    <div class="scorewheel" role="img" aria-label="Score ${pct} percent">
+      <svg viewBox="0 0 120 120" width="150" height="150">
+        <circle cx="60" cy="60" r="54" fill="none" stroke="var(--line)" stroke-width="10"/>
+        <circle cx="60" cy="60" r="54" fill="none" stroke="${wheelColor}" stroke-width="10"
+          stroke-linecap="round" stroke-dasharray="${dash} ${circ}" transform="rotate(-90 60 60)"
+          style="transition:stroke-dasharray .9s cubic-bezier(.2,.7,.2,1)"/>
+      </svg>
+      <div class="pct"><b>${pct}%</b><span>Score</span></div>
+    </div>
+    <h2 class="verdict-big">${headline}</h2>
+    <p class="sub">${sub}</p>
+    ${cred}
+    <div class="result-actions">
+      ${passed
+        ? `<button class="btn btn-ghost" onclick="restart()">Retake for a better score</button>
+           <button class="btn btn-primary" onclick="go('catalog')">Collect another skill →</button>`
+        : `<button class="btn btn-ghost" onclick="go('catalog')">Back to catalog</button>
+           <button class="btn btn-primary" onclick="reviewAndRetry()">Review lessons & retry</button>`}
+    </div>
+  </section>`;
+}
+function credentialHTML(skill, rec){
+  const serial = "LARP-"+skill.code.replace(/\W/g,"")+"-"+String(Math.abs(hashStr(skill.id+rec.date))%9000+1000);
+  return `
+  <div class="credential">
+    <div class="cred-head">
+      <div>
+        <span class="cred-org">LARP Academy · Institute of Applied Confidence</span>
+        <h3 class="cred-title">${skill.title}</h3>
+        <p class="cred-sub">Certified Conversational Practitioner</p>
+      </div>
+      <span class="cred-emoji">${skill.emoji}</span>
+    </div>
+    <div class="cred-rows">
+      <div class="r"><div class="l">Credential</div><div class="v">${skill.code}</div></div>
+      <div class="r"><div class="l">Score</div><div class="v">${rec.pct}%</div></div>
+      <div class="r"><div class="l">Issued</div><div class="v">${rec.date}</div></div>
+      <div class="r"><div class="l">Serial</div><div class="v">${serial}</div></div>
+    </div>
+    <div class="cred-stamp">Passed<br>Not<br>Vetted</div>
+  </div>`;
+}
+function restart(){ openCourse(session.skill.id); session.phase="quiz"; session.quizIx=0; session.answers=[]; session.score=0; go("quiz"); }
+function reviewAndRetry(){ openCourse(session.skill.id); }
+
+/* ============================================================
+   WALLET DRAWER
+   ============================================================ */
+function openWallet(){
+  const ids = Object.keys(store.completed);
+  const items = ids.length? ids.map(id=>{
+    const s = SKILLS.find(x=>x.id===id); const c = store.completed[id];
+    return `<div class="wallet-item">
+      <span class="we">${s.emoji}</span>
+      <div style="flex:1">
+        <h4>${s.title}</h4>
+        <div class="m">${s.code} · ${c.pct}% · ${c.date}</div>
+      </div>
+      <button class="linkbtn" onclick="closeWallet();openCourse('${id}')">View</button>
+    </div>`;
+  }).join("") : `<div class="wallet-empty"><div class="big">🪪</div><p>No credentials yet.<br>Go bluff your way to one.</p></div>`;
+  const scrim = document.createElement("div");
+  scrim.className="scrim"; scrim.id="walletScrim"; scrim.onclick=e=>{ if(e.target===scrim) closeWallet(); };
+  scrim.innerHTML = `
+    <aside class="drawer" role="dialog" aria-label="Credential wallet">
+      <div class="drawer-head">
+        <h2>Your Credentials</h2>
+        <button class="iconbtn" onclick="closeWallet()" aria-label="Close">✕</button>
+      </div>
+      <div class="stat-row">
+        <div class="statbox"><div class="n">${store.xp.toLocaleString()}</div><div class="l">Total XP</div></div>
+        <div class="statbox"><div class="n">${ids.length}</div><div class="l">Certified</div></div>
+        <div class="statbox"><div class="n">${SKILLS.length-ids.length}</div><div class="l">To go</div></div>
+      </div>
+      ${items}
+      ${ids.length?`<button class="danger-link" onclick="resetAll()">Reset all progress</button>`:""}
+    </aside>`;
+  document.body.appendChild(scrim);
+}
+function closeWallet(){ const s=document.getElementById("walletScrim"); if(s) s.remove(); }
+function resetAll(){
+  if(!confirm("Wipe all XP and credentials? This can't be undone.")) return;
+  store = { xp:0, completed:{} }; save(); closeWallet(); render();
+}
+
+/* ============================================================
+   THEME
+   ============================================================ */
+function currentTheme(){
+  const explicit = document.documentElement.getAttribute("data-theme");
+  if(explicit) return explicit;
+  return window.matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light";
+}
+function toggleTheme(){
+  const next = currentTheme()==="dark"?"light":"dark";
+  document.documentElement.setAttribute("data-theme", next);
+  try{ localStorage.setItem("larp-theme", next); }catch(e){}
+  document.getElementById("themeIcon").textContent = next==="dark"?"☀":"☾";
+}
+(function initTheme(){
+  let t; try{ t=localStorage.getItem("larp-theme"); }catch(e){}
+  if(t){ document.documentElement.setAttribute("data-theme",t); }
+})();
+
+/* ============================================================
+   UTIL
+   ============================================================ */
+function todayStr(){
+  const d = new Date();
+  return d.toLocaleDateString("en-US",{year:"numeric",month:"short",day:"numeric"});
+}
+function hashStr(s){ let h=0; for(let i=0;i<s.length;i++){ h=(h<<5)-h+s.charCodeAt(i); h|=0; } return h; }
+
+/* keyboard: number keys answer the quiz */
+document.addEventListener("keydown",e=>{
+  if(route.view==="quiz" && !answered){
+    const n = parseInt(e.key,10);
+    if(n>=1 && n<=session.skill.quiz[session.quizIx].options.length) pick(n-1);
+  }
+});
+
+/* boot */
+render();
+document.getElementById("themeIcon").textContent = currentTheme()==="dark"?"☀":"☾";
+</script>
+</body>
+</html>
