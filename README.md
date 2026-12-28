@@ -16,6 +16,11 @@ in your browser (`localStorage`).
 | Coffee | Grind and water on the brewing control chart |
 | Film | A dolly zoom you can drag |
 | Startups | Default alive or default dead |
+| Philosophy | The Ship of Theseus, one plank at a time |
+| Matcha | A bowl that goes thick, thin or lumpy |
+| DJing | Two tracks to beatmatch, with sound |
+| Watches | One second, cut up by each kind of movement |
+| Run club | Your pace against the first two-hour marathon |
 
 Every card links to the pages it was written from, with the date they were checked. The full
 list is on the Sources page. The demos are simplified models and say so.
@@ -43,7 +48,7 @@ LARP.add({
 - Skip medicine, law, money advice and mental health. Bluffing there can hurt someone.
 
 `research/scrape.py` fetches a list of pages and pulls out their text to write from. The list
-used for the first five skills is `research/pages.txt`. The fetched text isn't kept here,
+used so far is `research/pages.txt`. The fetched text isn't kept here,
 because it belongs to the sites it came from.
 
 ```
@@ -51,12 +56,13 @@ pip install trafilatura
 cd research && python3 scrape.py pages.txt
 ```
 
-Formula 1, Film and Startups go out of date quickest: standings, awards and jargon all move.
+These go out of date quickest: Formula 1, Film and Startups, then the marathon record in Run club,
+the 2026 prices in Matcha, the Rolex news in Watches and the DJ Mag poll in DJing.
 
 ## Files
 
 - `app.js`: pages, questions, saved progress
-- `demos.js`: the five interactive demos
+- `demos.js`: the interactive demos, one per skill
 - `app.css`: layout, and the day and night themes, which follow your system setting
 - `glass/`: the glass edge and background pictures, and the scripts that draw them
 - `fonts/`: Instrument Sans (SIL Open Font License)

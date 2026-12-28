@@ -5,7 +5,6 @@ const LARP = (() => {
 
   // Saved progress. The key and shape are unchanged from v1, so old cards still load.
   const KEY = 'larp-academy-v1', PASS = 0.7;
-  const OLD = { phil: ['Philosophy', 'a philosophy person'] };
   let store = { xp: 0, completed: {} };
   try { store = Object.assign(store, JSON.parse(localStorage.getItem(KEY))); } catch (e) {}
   store.runs = store.runs || {}; store.read = store.read || {};
@@ -111,7 +110,7 @@ const LARP = (() => {
 
   // ---------- Result and cards ----------
   function cert(id) {
-    const c = store.completed[id], s = byId[id], as = s ? s.as : (OLD[id] || [id, id])[1];
+    const c = store.completed[id], as = byId[id] ? byId[id].as : id;
     return `<article class="slab cert"><p class="who">${esc(store.name || 'Name withheld')}</p><p class="as">can pass as ${esc(as)}, briefly, in good lighting</p>
       <div class="foot"><span><b>${c.score} of ${c.total}</b>${esc(c.date)}</span><span>Passed. Not vetted.</span></div></article>`;
   }

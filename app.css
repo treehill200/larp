@@ -92,6 +92,7 @@ footer{padding-block:20px 30px;font-size:14px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:9px 22px;border-radius:10px;border:1.5px solid var(--ctl-line);background:var(--ctl);box-shadow:0 0 0 1px var(--ctl-rim);font-weight:600;text-decoration:none;cursor:pointer;transition:box-shadow .15s}
 .btn.go{box-shadow:0 0 0 2px var(--halo),0 0 16px color-mix(in srgb,var(--halo) 55%,transparent)}
 .btn:hover{box-shadow:0 0 0 2px var(--halo),0 0 22px color-mix(in srgb,var(--halo) 80%,transparent)}
+.btn[aria-pressed=true]{background:var(--ok-bg);box-shadow:0 0 0 2px var(--halo)}
 .btn:active{transform:translateY(1px)}
 
 /* Course */
@@ -124,14 +125,14 @@ dd{color:var(--soft);font-size:16px;line-height:1.45}
 /* Demos */
 .demo{background:var(--well);border:1px solid var(--line);border-radius:14px;padding:18px 20px;display:grid;gap:14px}
 .demo svg{display:block;width:100%;height:auto;border-radius:8px}
-.demo svg text{fill:var(--ink);font:500 13px "Instrument Sans",sans-serif}
+.demo svg text{fill:var(--ink);font:500 var(--t,13px) "Instrument Sans",sans-serif}
 .demo output.big{font-size:20px;font-weight:600;letter-spacing:-.01em;line-height:1.3}
 .demo .note{font-size:14px;color:var(--soft)}
 .dials{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px 26px;align-items:end}
 .dials.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
 .dials label{display:grid;font-size:15px}
 .dials label span{display:flex;justify-content:space-between;gap:8px}
-.dials output{font-weight:600;font-variant-numeric:tabular-nums}
+.dials output{flex:none;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
 input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:40px;margin:0;background:none;cursor:pointer}
 input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:var(--line);box-shadow:inset 0 1px 2px #0a213440}
 input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:var(--line)}
@@ -211,6 +212,7 @@ input[type=range]::-moz-range-thumb{width:28px;height:22px;border-radius:8px;bor
   #count{display:none}
   .brand{white-space:nowrap}
   .sheet{inset:0 -8px}
+  .demo{padding:14px}
   .cards{gap:44px 0}
   .ghost{aspect-ratio:auto;min-height:88px;padding:18px 24px;margin-bottom:-28px}
 }
