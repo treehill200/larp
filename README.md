@@ -1,60 +1,62 @@
-# LARP Academy 🪪
+# LARP Academy
 
-A playful learning app built around the internet-slang sense of **"LARPing"** — pretending
-online that you know or have experienced something you don't. Instead of teaching you to
-deceive people, LARP Academy hands you *just enough real, accurate knowledge* to join a
-conversation — and bets that you'll actually start to like the subject.
+Larping, in the internet sense: pretending online that you know about something you don't.
+Pick a skill, read four short cards, survive eight follow-up questions, and get a certificate
+that proves nothing.
 
-**The loop:** pick a skill → breeze through a few bite-sized lessons → pass a challenge quiz
-→ collect a (wholly unofficial, tongue-in-cheek) credential → bank XP → collect more skills.
+Open `index.html` in a browser. There is no build step and nothing to install. Progress stays
+in your browser (`localStorage`).
 
-## The catalog (v1)
+## The skills
 
-| Code | Skill | Level | Category |
-|------|-------|-------|----------|
-| `WINE-101` | Wine Snob | Beginner | Lifestyle |
-| `BREW-101` | Specialty Coffee Nerd | Beginner | Lifestyle |
-| `FILM-201` | Film Buff | Intermediate | Culture |
-| `GRID-101` | Formula 1 Fan | Intermediate | Sports |
-| `SEED-404` | Startup Founder | Intermediate | Business |
-| `PHIL-301` | Philosophy Bro | Advanced | Culture |
+| Skill | You can play with |
+|---|---|
+| Formula 1 | An undercut: tyre wear against warm-up time |
+| Wine | Acid, tannin and body, and the grape they point to |
+| Coffee | Grind and water on the brewing control chart |
+| Film | A dolly zoom you can drag |
+| Startups | Default alive or default dead |
 
-Every lesson follows the same shape: the core concept, key **terms** with pronunciations,
-a *"how to drop it in conversation"* line, and a **pitfall** that separates a real bluffer
-from someone about to get caught.
+Every card links to the pages it was written from, with the date they were checked. The full
+list is on the Sources page. The demos are simplified models and say so.
 
-## What's here
+## Adding a skill
 
-- `index.html` — the entire app. Self-contained: no build step, no dependencies, no network.
-  Open it in a browser and it just runs.
+1. Copy a file in `skills/` and change its contents.
+2. Add a `<script>` line for it in `index.html`, next to the others.
 
-## Design
+That's all. The stack shows the selected skill and the next four, however many there are.
 
-- **Aesthetic:** a tongue-in-cheek "certification mill" — the payoff of each course is a
-  stamped, collectible credential card ("Passed · Not Vetted").
-- **Type:** heavy grotesque display + a monospace for credential codes (`WINE-101`), which
-  carries the forum/terminal internet-culture voice.
-- **Themes:** full light + dark support (respects your OS setting; toggle in the top bar).
-- **Persistence:** XP and earned credentials are saved to `localStorage` — progress survives
-  a refresh. There's no account and nothing leaves your browser.
-
-## Guardrails
-
-This is a **comedy about online expertise**, and the app says so up front. The lesson content
-is written to be genuinely accurate, but the "credentials" are a joke. It deliberately avoids
-domains where faking expertise can hurt someone — medicine, law, finance, mental health — in
-favor of low-stakes lifestyle and culture topics.
-
-## Running it
-
-```
-open index.html      # macOS
-# or just double-click the file, or drag it into any browser
+```js
+LARP.add({
+  id: 'wine', name: 'Wine', as: 'someone who knows wine', checked: '28 Dec 2026',
+  hook: 'One line for the front of the stack.',
+  sources: [['Label', 'https://…']],
+  lessons: [{ title, body: ['…', '…'], terms: [['Term', 'Meaning']], say, avoid, src: [0], demo }],
+  quiz: [{ ctx, q, a: ['The right answer', 'wrong', 'wrong', 'wrong'], why }]
+});
 ```
 
-## Roadmap ideas
+- The right answer always goes first in `a`. The app shuffles them.
+- `src` lists positions in `sources`. `demo` (a name from `demos.js`) and `ctx` are optional.
+- Don't put a hyphen in `id`. It's used in page addresses such as `#wine-2`.
+- Skip medicine, law, money advice and mental health. Bluffing there can hurt someone.
 
-- More skills (Art Critic, Fashion Historian, Music Producer, Fine-Dining Critic…)
-- Shareable credential images
-- A "final boss" mixed quiz that draws from every skill you've certified in
-- Streaks and daily challenges
+`research/scrape.py` fetches a list of pages and pulls out their text to write from. The list
+used for the first five skills is `research/pages.txt`. The fetched text isn't kept here,
+because it belongs to the sites it came from.
+
+```
+pip install trafilatura
+cd research && python3 scrape.py pages.txt
+```
+
+Formula 1, Film and Startups go out of date quickest: standings, awards and jargon all move.
+
+## Files
+
+- `app.js`: pages, questions, saved progress
+- `demos.js`: the five interactive demos
+- `app.css`: layout, and the day and night themes, which follow your system setting
+- `glass/`: the glass edge and background pictures, and the scripts that draw them
+- `fonts/`: Instrument Sans (SIL Open Font License)
